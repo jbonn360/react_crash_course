@@ -18,15 +18,16 @@ export class TodoItem extends React.Component {
   }
   
   render() {
+    // this is called destructuring
     const { id, title } = this.props.todo;
     return (
         //<div style={{ backgroundColor: '#f4f4f4'}}>
         //<div style={itemStyle}>
         <div style={this.getStyle()}>
           <p>
-            <input type="checkbox" onChange={this.props.markComplete.bind
-              (this, id)} /> {' '}
+            <input type="checkbox" onChange={this.props.markComplete.bind(this, id)} /> {' '}
               { title }
+              <button onClick={this.props.delTodo.bind(this, id)} style={btnStyle}>x</button>
           </p>
         </div>
     )
@@ -35,7 +36,19 @@ export class TodoItem extends React.Component {
 
 // PropTypes
 TodoItem.propTypes = {
-  todo: PropTypes.object.isRequired
+  todo: PropTypes.object.isRequired,
+  markComplete: PropTypes.func.isRequired,
+  delTodo: PropTypes.func.isRequired
+}
+
+const btnStyle = {
+  background: '#ff0000',
+  color: '#fff',
+  border: 'none',
+  padding: '5px 10px',
+  borderRadius: '50%',
+  cursor: 'pointer',
+  float: 'right'
 }
 
 /*
